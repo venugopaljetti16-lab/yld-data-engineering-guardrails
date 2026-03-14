@@ -1,0 +1,30 @@
+name: 'yld_data_guardrails'
+version: '1.0.0'
+config-version: 2
+
+profile: 'yld_bigquery'
+
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+
+clean-targets:
+  - "target"
+  - "dbt_packages"
+  - "logs"
+
+models:
+  yld_data_guardrails:
+    staging:
+      +materialized: view
+      +tags: ["staging"]
+    intermediate:
+      +materialized: ephemeral
+      +tags: ["intermediate"]
+    marts:
+      +materialized: incremental
+      +tags: ["marts"]
+      +on_schema_change: "sync_all_columns"
